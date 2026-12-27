@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="散步记 v2.0：陪你把每一次散步记下来的 Android 小工具。逐秒计时、GPS 轨迹与真实地图、配速与热量估算、照片 / 日记 / 心情 / 听歌 / 天气，统计与里程碑。记录离线可用，数据只在本机。"
+    />
+    <meta name="theme-color" content="#0e1412" />
+    <title>散步记 v2.0 · 把每一次散步都记下来</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="" />
+        <span>散步记</span>
+      </a>
+      <nav>
+        <a href="#core">核心</a>
+        <a href="#life">生活记录</a>
+        <a href="#stats">统计</a>
+        <a href="#privacy">权限</a>
+        <a href="#changelog">版本</a>
+      </nav>
+      <a class="repo-button" href="https://github.com/xinglight7/walklog" target="_blank" rel="noreferrer">
+        GitHub <span>↗</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> V2.0 · ANDROID 7.0+ · 记录离线可用</div>
+          <h1>走出家门，<br /><span>把这一次散步记下来。</span></h1>
+          <p>
+            散步记是一个 Android 小工具：点「开始散步」，它替你计时、画路线、算距离 / 配速 / 步数 / 热量估算；
+            回来后可以补照片、写两句日记、选个心情，还会记下散步时在听的歌和当时的天气。
+            记录完全离线可用，数据只存在这台手机上。
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="downloads/walklog.apk" download="walklog.apk">
+              立即下载 APK <span>↓</span>
+            </a>
+            <a class="secondary" href="#core">看看能记什么</a>
+          </div>
+          <div class="tech-line">
+            <span>Java</span>
+            <span>WebView</span>
+            <span>单文件离线界面</span>
+            <span>免 Gradle 构建</span>
+            <span>源码公开</span>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="散步中界面示意">
+          <div class="trip-head">
+            <span class="trip-dot"></span>
+            <span>散步中</span>
+            <span class="start">开始于 今天 17:30</span>
+          </div>
+          <div class="trip-time mono">12:22</div>
+          <p class="trip-sub">总共 13:20 · 时间只在走的时候走</p>
+          <div class="trip-grid">
+            <div><b>1.23</b><small>公里</small></div>
+            <div><b>1760</b><small>步数</small></div>
+            <div><b>10'01"</b><small>平均配速 / 公里</small></div>
+            <div><b>6.0</b><small>平均速度 km/h</small></div>
+            <div><b>48</b><small>消耗千卡 · 估算</small></div>
+            <div><b>9'50"</b><small>当前配速 / 公里</small></div>
+          </div>
+          <p class="trip-now">正在听 <b>起风了</b> · 买辣椒也用券</p>
+          <p class="panel-note">上方数字取自 v2.0 的真实界面截图；热量与配速都是估算，不当精确测量。</p>
+        </div>
+      </section>
+
+      <section class="download-panel" id="download">
+        <div class="download-copy">
+          <div class="download-kicker"><span></span> V2.0 · ANDROID 7.0+</div>
+          <h2>下载安装，<br /><em>记录离线也能用。</em></h2>
+          <p>
+            安装包由 GitHub Actions 自动构建，使用固定签名密钥，可直接覆盖安装 V1、数据保留。
+            联网只用于地图瓦片、地名反查和天气；记录本身不依赖网络，历史都在本机。
+          </p>
+          <div class="download-actions">
+            <a class="download-primary" href="downloads/walklog.apk" download="walklog.apk">
+              <span>下载 Android APK</span><b>↓</b>
+            </a>
+          </div>
+          <div class="download-meta">
+            <span>v2.0</span><span>versionCode 2</span><span>com.dsh.walklog</span><span>minSdk 24</span><span>自动构建</span>
+          </div>
+        </div>
+        <ol class="install-guide">
+          <li>
+            <b>01</b>
+            <div><strong>下载 APK</strong><p>点按钮直接从本展示页下载安装包，约 121 KB。</p></div>
+          </li>
+          <li>
+            <b>02</b>
+            <div><strong>允许安装</strong><p>按系统提示允许浏览器或文件管理器安装未知来源应用。</p></div>
+          </li>
+          <li>
+            <b>03</b>
+            <div><strong>允许定位与通知</strong><p>首次打开会引导你给定位（记路线）、身体活动（计步器）、通知（通知栏控制）权限。</p></div>
+          </li>
+          <li>
+            <b>04</b>
+            <div><strong>点「开始散步」</strong><p>走路时锁屏也会继续记；通知栏随时暂停 / 继续 / 结束并保存。</p></div>
+          </li>
+        </ol>
+        <p class="signature-note">使用同一把固定密钥签名，可直接覆盖安装 V1（v1.x），本地记录不会丢。</p>
+      </section>
+
+      <section class="stats">
+        <article><strong>逐秒</strong><span>计时不依赖定位</span></article>
+        <article><strong>4</strong><span>层轨迹过滤：精度 / 抖动 / 跳点</span></article>
+        <article><strong>ACSM</strong><span>步行 / 跑步热量公式估算</span></article>
+        <article><strong>0</strong><span>账号 / 登录 / 云同步</span></article>
+      </section>
+
+      <section class="section" id="core">
+        <div class="section-title">
+          <span>01 / CORE</span>
+          <h2>V2 先在 P0 上做扎实。</h2>
+          <p>计时、距离、速度、时长、热量、历史六件事，全部重做了一遍。</p>
+        </div>
+        <ul class="trail">
+          <li><b>P0</b><strong>散步计时与记录</strong><span>开始 / 暂停 / 继续 / 结束，历史与路线</span></li>
+          <li><b>P1</b><strong>生活记录</strong><span>照片、日记、心情、听歌、天气、真实地图</span></li>
+          <li><b>P2</b><strong>统计与激励</strong><span>周报月报、近 7 天柱状图、里程碑、连续记录</span></li>
+          <li><b>P3</b><strong>体验</strong><span>深浅主题、改身体信息、备份导出导入、编辑删除</span></li>
+        </ul>
+
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon">时</div>
+            <h3>计时逐秒走字</h3>
+            <p>
+              V1 的计时只在收到 GPS 点时刷新，几秒才跳一次。V2 起计时完全不依赖定位：服务每秒刷新通知栏，
+              页面每 0.5 秒轮询真实时钟，每一秒都在走。睡眠、锁屏、切后台都按真实时钟算。
+              大数字是「运动时间」（只算在走的时候），下面一行是墙钟总时长（含暂停 / 停留）。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">距</div>
+            <h3>距离：只算靠谱的点</h3>
+            <p>
+              GPS + 网络定位，球面距离累加。精度差于 50 米的点丢弃；原地抖动（小于定位精度、封顶 15 米）不计；
+              超过 28.8 km/h 的跳点丢弃。暂停时 GPS 停，恢复后重新起一段轨迹，不会跨暂停连出一条长线。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">速</div>
+            <h3>速度与配速</h3>
+            <p>
+              平均速度（距离 ÷ 运动时间）、平均配速（每公里几分钟）、当前配速（最近 60 秒的滚动窗口）三个数实时显示；
+              走完后详情页还能看每一公里的配速。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon warn">热</div>
+            <h3>热量估算：ACSM 公式</h3>
+            <p>
+              按美国运动医学会步行公式，随整次平均速度<b>实时累加</b>（不是结束算一次）：
+              VO₂ = 3.5 + 0.1 × 速度(m/min)，速度超过 6.4 km/h 换跑步公式。
+              全 App 都标「估算」，不当精确测量；没有定位只有步数时热量为 0。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">路</div>
+            <h3>路线：真实地图 + 纠偏</h3>
+            <p>
+              底图是高德地图瓦片（中文、有路网和 POI），叠加修正后的轨迹（WGS-84 → GCJ-02 纠偏，否则在国内会整体偏几百米）。
+              起点空心圈、终点 / 当前位置光圈、比例尺、指北针；高德地名反查显示「杭州市 · 拱墅区 · 莫干山路」。没网退回点阵底图 + 轨迹。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">历</div>
+            <h3>历史记录与详情</h3>
+            <p>
+              每次散步都保存：路线、六格数据（距离、步数、配速、速度、时长、热量）、每公里配速；
+              详情页可以删记录（会一起删照片）、编辑日记与心情、增删照片。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="screens">
+        <div class="section-title">
+          <span>02 / SCREENS</span>
+          <h2>长这样。</h2>
+          <p>下面六张是 v2.0 的真实界面截图（深色与浅色主题）。</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/run.webp" alt="散步中：计时 12:22、公里、步数、配速、平均速度、千卡估算、当前配速与地图" loading="lazy" />
+            <figcaption><b>散步中</b>运动时间、六格数据、正在听的歌、地图路线。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/idle.webp" alt="待机页：开始散步按钮、定位已允许、附近位置与天气" loading="lazy" />
+            <figcaption><b>待机</b>开始散步、权限状态、附近位置与天气。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/history.webp" alt="记录列表：累计公里、次数、步数、千卡与每次记录卡片" loading="lazy" />
+            <figcaption><b>记录</b>累计数字与每次散步卡片，带心情标签和日记摘要。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/stats.webp" alt="统计页：累计、本周报告、近 7 天柱状图、里程碑与连续记录" loading="lazy" />
+            <figcaption><b>统计</b>累计 / 周报月报 / 近 7 天 / 里程碑 / 连续记录。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/profile.webp" alt="我的页：身体信息、路线、听歌记录、数据备份、算法说明" loading="lazy" />
+            <figcaption><b>我的</b>身体信息、听歌记录授权、备份导出 / 导入、算法说明。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/light.webp" alt="浅色主题的待机页" loading="lazy" />
+            <figcaption><b>浅色主题</b>一键切换并记住。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="life">
+        <div class="section-title">
+          <span>03 / LIFE LOG</span>
+          <h2>P1：记的不只是数字。</h2>
+          <p>散步回来，补一张照片、写两句、选个心情，这些都会跟着那次散步一起存下来。</p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon">照</div>
+            <h3>照片记录</h3>
+            <p>
+              散步中或回来后在详情页从相册多选照片，原生压缩到最长边 1600 的 JPEG，存 App 私有目录，不联网；可单张删除。
+              相册里的原图被删了会显示「照片文件不见了」，而不是破图。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">记</div>
+            <h3>散步日记与心情</h3>
+            <p>
+              可选一个心情（开心 / 平静 / 放松 / 有点累 / 很充实 / 有点烦，再点一次取消），再写一段文字（最多 2000 字）。
+              记录列表的卡片会带上心情标签和日记摘要。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">歌</div>
+            <h3>听歌记录（需手动授权）</h3>
+            <p>
+              在「我的 → 开启听歌记录」授权系统「通知使用权」后，散步时自动记下正在播放的歌名 / 歌手 / App 和大约听了几分钟。
+              不读其他通知内容；不开也能正常记散步。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">天</div>
+            <h3>天气记录</h3>
+            <p>
+              散步时自动查 Open-Meteo（免费、无需 Key）的天气文字 + 温度，写进这次散步；待机页也显示附近位置与天气。
+              查不到（离线）就不显示，不影响记录。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">近</div>
+            <h3>附近位置</h3>
+            <p>
+              待机页用高德地名反查（无需 Key）显示你在哪；散步中地图下方同时显示地名与天气。
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">续</div>
+            <h3>杀掉进程也能接着记</h3>
+            <p>
+              进程被系统杀掉后重新打开，会提示「上次有一次散步没正常结束」→ 接着记 / 保存 / 丢弃；
+              恢复时不会把空档时间算进去。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="stats">
+        <div class="section-title">
+          <span>04 / STATS</span>
+          <h2>P2：统计页，看自己走过多少路。</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon">累</div>
+            <h3>累计</h3>
+            <p>总公里、次数、累计时长、累计步数、累计千卡（估算）、平均速度。截图里是 7.35 公里 / 3 次 / 1:28:00 / 292 千卡（估算）。</p>
+          </article>
+          <article>
+            <div class="feature-icon">周</div>
+            <h3>周报 / 月报</h3>
+            <p>本周（从周一起）/ 本月的公里、次数、总时长、平均速度、平均配速、千卡（估算），「本周 / 本月」一键切。</p>
+          </article>
+          <article>
+            <div class="feature-icon">柱</div>
+            <h3>近 7 天柱状图</h3>
+            <p>每天走了多少公里，今天高亮。</p>
+          </article>
+          <article>
+            <div class="feature-icon">里</div>
+            <h3>里程碑</h3>
+            <p>累计 10 / 50 / 100 / 500 / 1000 km，点亮显示 ✓，有进度条和「还差 x 公里」。</p>
+          </article>
+          <article>
+            <div class="feature-icon">连</div>
+            <h3>连续记录（不惩罚）</h3>
+            <p>
+              连续散步天数。今天还没走但昨天走了，连续不断（文案「昨天走过，今天再走就续上了」）；
+              断一天就从今天重新算，界面里不出现任何责怪的字眼。
+            </p>
+          </article>
+          <article>
+            <div class="feature-icon">备</div>
+            <h3>数据导出与备份</h3>
+            <p>
+              「导出备份到『下载』」生成 <code>散步记备份-YYYYMMDD.json</code>（全部记录 + 身体信息 + 照片文件名列表）；
+              「从备份文件导入」按 id 去重合并，不会覆盖本机已有的。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="howto">
+        <div class="section-title">
+          <span>05 / WORKFLOW</span>
+          <h2>怎么用，四步。</h2>
+        </div>
+        <div class="workflow-layout">
+          <div class="phone">
+            <div class="screen">
+              <img src="assets/run.webp" alt="散步中界面截图" loading="lazy" />
+            </div>
+          </div>
+          <div class="steps-panel">
+            <article>
+              <b>01</b>
+              <div>
+                <h3>允许定位、身体活动、通知</h3>
+                <p>待机页会告诉你哪几项还没允许，点一下就跳到系统授权。不给定位置就只能记步数和时间。</p>
+              </div>
+            </article>
+            <article>
+              <b>02</b>
+              <div>
+                <h3>出门前点「开始散步」</h3>
+                <p>手机可以放兜里、锁屏也行（前台服务 + 唤醒锁）；通知栏会实时显示公里、步数、时间。</p>
+              </div>
+            </article>
+            <article>
+              <b>03</b>
+              <div>
+                <h3>中途要停就点「暂停」</h3>
+                <p>暂停时计时冻结，GPS、计步器和唤醒锁全部释放（省电）；继续后接着计。通知栏也能暂停 / 继续 / 结束并保存。</p>
+              </div>
+            </article>
+            <article>
+              <b>04</b>
+              <div>
+                <h3>结束 → 补照片、日记和心情</h3>
+                <p>回来后在详情页加照片、选心情、写日记；「统计」看累计和周报月报，「我的」可以导出备份。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="technical">
+        <div class="section-title">
+          <span>06 / HOW IT WORKS</span>
+          <h2>一个原生壳 + 一页离线界面。</h2>
+          <p>Java 负责定位、计步、前台服务、通知栏、照片压缩与媒体会话；界面是 WebView 里的一页离线 HTML。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>文件</th>
+                <th>做什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>记录核心</td>
+                <td><code>Walker.java</code></td>
+                <td>逐秒计时、暂停、距离过滤、配速、ACSM 热量、听歌、天气、照片</td>
+              </tr>
+              <tr>
+                <td>单例与地名</td>
+                <td><code>Tracker.java</code></td>
+                <td>状态共享、高德地名反查、Open-Meteo 天气</td>
+              </tr>
+              <tr>
+                <td>前台服务</td>
+                <td><code>TrackService.java</code></td>
+                <td>锁屏继续记、通知栏每秒刷新与暂停 / 结束按钮</td>
+              </tr>
+              <tr>
+                <td>媒体会话</td>
+                <td><code>NowPlayingService.java</code></td>
+                <td>听歌记录的通知使用权入口与正在播放的读取</td>
+              </tr>
+              <tr>
+                <td>照片</td>
+                <td><code>PhotoStore.java</code> / <code>ExifUtil.java</code></td>
+                <td>相册多选、原生压缩、私有目录、EXIF 方向</td>
+              </tr>
+              <tr>
+                <td>本地存储 / 界面</td>
+                <td><code>Store.java</code> / <code>MainActivity.java</code></td>
+                <td>记录持久化、备份导出导入、WebView 壳与 JS 桥</td>
+              </tr>
+              <tr>
+                <td>离线界面</td>
+                <td><code>app/src/main/assets/index.html</code></td>
+                <td>整个 App 的界面与逻辑，单文件</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="honest-note">
+          <b>网络只做三件事：</b>高德地图瓦片、高德地名反查、Open-Meteo 天气（都无需个人 Key）。
+          记录、历史、编辑、备份完全不依赖网络；停网时会退回点阵底图 + 轨迹，不卡不报错。
+        </p>
+      </section>
+
+      <section class="section split" id="privacy">
+        <article class="info-panel">
+          <span>PERMISSIONS &amp; PRIVACY</span>
+          <h2>权限都有明确用途，数据留在本机。</h2>
+          <ul>
+            <li><b>定位</b>（精确 + 粗略）：记路线与附近位置</li>
+            <li><b>身体活动</b>：读计步器</li>
+            <li><b>通知</b>：通知栏实时数据与「暂停 / 结束并保存」按钮</li>
+            <li><b>前台服务（定位型）+ 唤醒锁</b>：锁屏继续记</li>
+            <li><b>网络</b>：只用于高德瓦片、高德地名反查、Open-Meteo 天气</li>
+            <li>照片只在本机 App 私有目录，不自动上传；<b>没有账号、没有云同步</b></li>
+            <li><code>allowBackup="false"</code>，不参与系统自动备份；卸载或清除数据会丢失记录（记得先导出备份）</li>
+            <li>听歌记录需你手动去系统设置开「通知使用权」，只看媒体会话，不读其他通知内容</li>
+          </ul>
+        </article>
+        <article class="info-panel limits">
+          <span>BOUNDARIES</span>
+          <h2>已知局限，如实说。</h2>
+          <ul>
+            <li>热量、配速、步幅都是<b>估算</b>；没有定位只有步数时热量为 0（没法按 ACSM 算），走路时尽量允许定位</li>
+            <li>高德瓦片是网页瓦片（免 Key），长期大量使用可能被限流；被限流或没网时退回点阵底图 + 轨迹，不影响记录</li>
+            <li>听歌记录只记歌名 / 歌手 / App 和大约时长；有的 App 不上报媒体会话就记不到</li>
+            <li>天气是散步中定位点所在位置的实时天气（Open-Meteo），不是那一小时的历史天气</li>
+            <li>照片备份导出的是 JSON + 照片文件名列表，<b>照片文件本身不在 JSON 里</b>（换手机迁移需手动拷）</li>
+            <li>室内 GPS 会漂，到户外走最准</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section" id="changelog">
+        <div class="section-title">
+          <span>07 / CHANGELOG</span>
+          <h2>版本与更新说明</h2>
+          <p>版本号与改动对应仓库中的 AndroidManifest.xml 与源码。</p>
+        </div>
+        <div class="split">
+          <article class="info-panel">
+            <span>CURRENT · VERSION CODE 2</span>
+            <h2>v2.0</h2>
+            <ul>
+              <li><b>修</b>：计时逐秒走字（页面每 0.5 秒轮询真实时钟、通知栏每秒刷新）</li>
+              <li><b>P0</b>：暂停 / 继续（暂停时释放 GPS、计步器、唤醒锁）；通知栏「暂停 / 继续 / 结束并保存」；距离三层过滤；平均速度、平均配速、当前配速；运动时间 + 墙钟总时长；ACSM 热量实时累加</li>
+              <li><b>P1</b>：照片多选与原生压缩、散步日记与心情、听歌记录、天气记录、高德瓦片底图 + WGS-84→GCJ-02 纠偏 + 地名反查、附近位置</li>
+              <li><b>P2</b>：统计页（累计、周报 / 月报、近 7 天柱状图、里程碑、连续记录不惩罚）</li>
+              <li><b>P3</b>：深浅主题、改身高体重性别、备份导出到「下载」+ 导入按 id 去重合并、详情页删除 / 编辑、杀掉进程恢复提示</li>
+            </ul>
+          </article>
+          <article class="info-panel limits">
+            <span>PREVIOUS</span>
+            <h2>V1（v1.x）</h2>
+            <ul>
+              <li>基础能力：计时 / 距离 / 步数 / 配速 / 热量 / 路线 / 历史记录</li>
+              <li>V1 的计时依赖 GPS 点刷新，几秒才跳一次；V2.0 已改为逐秒走字</li>
+              <li>V2.0 可直接覆盖安装 V1，数据保留（同一把固定签名密钥）</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="tests">
+        <div class="section-title">
+          <span>08 / VERIFIED</span>
+          <h2>测过什么。</h2>
+          <p>仓库里保留了测试与设计资料，欢迎自己跑。</p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon">测</div>
+            <h3>核心逻辑单测</h3>
+            <p><code>tests/WalkerTest.java</code>：逐秒计时、暂停、热量公式、距离过滤等 <b>73 项</b>。</p>
+          </article>
+          <article>
+            <div class="feature-icon">页</div>
+            <h3>页面逻辑测试</h3>
+            <p><code>tests/test-page.mjs</code>（jsdom）：界面与交互 <b>169 项</b>。</p>
+          </article>
+          <article>
+            <div class="feature-icon">图</div>
+            <h3>无头浏览器截图与冒烟</h3>
+            <p><code>tests/shot.mjs</code>：生成 <code>design/shot-*.png</code> 界面截图并检查无报错。</p>
+          </article>
+          <article>
+            <div class="feature-icon">包</div>
+            <h3>安装包校验</h3>
+            <p>GitHub Actions 构建后自动 <code>apksigner verify</code>、<code>aapt2 dump badging</code> 与 sha256 校验。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section build-section" id="build">
+        <div>
+          <span>OPEN SOURCE</span>
+          <h2>源码与构建流程</h2>
+          <p>
+            仓库包含 Java 源码、单文件离线界面、免 Gradle 构建脚本、测试与设计截图，
+            以及自动构建、校验签名并发布 latest-apk Release 与 Pages 下载的 GitHub Actions。
+          </p>
+          <div class="secret-list">
+            <code>WALKLOG_KS_B64</code>
+            <code>WALKLOG_KS_PASS</code>
+            <code>WALKLOG_KEY_ALIAS</code>
+            <code>WALKLOG_KEY_PASS</code>
+          </div>
+        </div>
+        <pre><code><span>git clone</span> https://github.com/xinglight7/walklog.git
+<span>cd</span> walklog
+
+<span># 自备签名密钥（不要提交到仓库）</span>
+export KS_PATH=/path/to/keystore.jks
+export KS_PASS=*** KEY_ALIAS=*** KEY_PASS=***
+<span>bash</span> ./build-apk.sh</code></pre>
+      </section>
+
+      <section class="cta">
+        <span>WALKLOG</span>
+        <h2>今天也出去走一走吧。</h2>
+        <p>源码、自动构建和版本发布都整理在 GitHub 仓库中。</p>
+        <div>
+          <a class="cta-main" href="downloads/walklog.apk" download="walklog.apk">直接下载 APK ↓</a>
+          <a class="cta-second" href="https://github.com/xinglight7/walklog" target="_blank" rel="noreferrer">
+            查看 GitHub ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>散步记 · v2.0 · com.dsh.walklog</span>
+      <a href="https://xinglight7.github.io">返回 XingLight 个人主页 →</a>
+    </footer>
+  </body>
+</html>

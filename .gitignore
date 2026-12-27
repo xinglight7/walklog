@@ -1,0 +1,21 @@
+# 构建产物
+build/
+*.idsig
+*.apk.idsig
+
+# 签名密钥与本地配置（绝不提交）
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+keystore.json
+local.properties
+.env
+.env.*
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
